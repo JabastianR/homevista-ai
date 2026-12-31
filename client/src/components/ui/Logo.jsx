@@ -1,0 +1,1 @@
+import { Home } from 'lucide-react'; export default function Logo(){return <div className="flex items-center gap-3"><div className="grid h-12 w-12 place-items-center rounded-xl bg-wine-700 text-white"><Home size={25}/></div><span className="serif text-2xl font-bold text-slate-900">HomeVista</span><span className="admin-badge hidden sm:inline">AI</span></div>}

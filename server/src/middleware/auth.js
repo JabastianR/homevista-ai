@@ -1,0 +1,3 @@
+import { supabaseAdmin } from '../lib/supabase.js';
+export async function requireAuth(req,res,next){try{const token=req.headers.authorization?.replace('Bearer ',''); if(!token) return res.status(401).json({error:'Missing bearer token'}); const {data,error}=await supabaseAdmin.auth.getUser(token); if(error||!data.user) return res.status(401).json({error:'Invalid session'}); req.user=data.user; const {data:profile}=await supabaseAdmin.from('profiles').select('*').eq('id',data.user.id).maybeSingle(); req.profile=profile; next();}catch(e){next(e)}}
+export function requireRole(...roles){return (req,res,next)=>{if(!req.profile || !roles.includes(req.profile.role)) return res.status(403).json({error:'Forbidden'}); next();}}
